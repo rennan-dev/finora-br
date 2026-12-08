@@ -50,9 +50,15 @@ function Invoices() {
   const [expandedMonthKey, setExpandedMonthKey] = useState(null);
   const [expandedClosedMonthKey, setExpandedClosedMonthKey] = useState(null);
 
-  const openInvoices = useMemo(() => invoices.filter((invoice) => invoice.status === "open"), [
-    invoices,
-  ]);
+  // Faturas com 0 compras (total_amount <= 0) são consideradas fechadas
+  // e não devem aparecer na lista de faturas abertas.
+  const openInvoices = useMemo(
+    () =>
+      invoices.filter(
+        (invoice) => invoice.status === "open" && Number(invoice.total_amount) > 0
+      ),
+    [invoices]
+  );
   const closedInvoices = useMemo(() => invoices.filter((invoice) => invoice.status === "paid"), [
     invoices,
   ]);
